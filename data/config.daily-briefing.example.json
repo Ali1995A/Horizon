@@ -1,0 +1,121 @@
+{
+  "ai": {
+    "provider": "openai",
+    "model": "gpt-5.6-sol",
+    "api_key_env": "OPENAI_API_KEY",
+    "languages": [
+      "zh"
+    ],
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "analysis_concurrency": 1,
+    "enrichment_concurrency": 1
+  },
+  "processing": {
+    "profiles_dir": "profiles",
+    "default_profile": "finance-news",
+    "profile_settings": {
+      "finance-news": {
+        "threshold": 7,
+        "topic_dedup": true
+      },
+      "urban-planning": {
+        "threshold": 6,
+        "topic_dedup": true
+      }
+    }
+  },
+  "sources": {
+    "rss": [
+      {
+        "name": "Gold market news",
+        "url": "https://news.google.com/rss/search?q=gold%20price%20OR%20bullion%20OR%20XAU%2FUSD%20OR%20World%20Gold%20Council%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
+        "category": "gold",
+        "profile": "finance-news",
+        "enabled": true
+      },
+      {
+        "name": "US dollar and monetary policy",
+        "url": "https://news.google.com/rss/search?q=US%20dollar%20index%20OR%20DXY%20OR%20Federal%20Reserve%20OR%20Treasury%20yields%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
+        "category": "usd",
+        "profile": "finance-news",
+        "enabled": true
+      },
+      {
+        "name": "China spatial planning policy",
+        "url": "https://news.google.com/rss/search?q=(%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%E8%A7%84%E5%88%92%20OR%20%E8%AF%A6%E7%BB%86%E8%A7%84%E5%88%92%20OR%20%E7%94%A8%E5%9C%B0%E9%A2%84%E5%AE%A1%20OR%20%E5%9F%8E%E5%B8%82%E6%9B%B4%E6%96%B0%20OR%20%E8%A7%84%E5%88%92%E8%AE%B8%E5%8F%AF%20OR%20%E6%9D%91%E5%BA%84%E8%A7%84%E5%88%92)%20(site%3Agov.cn%20OR%20site%3Amnr.gov.cn%20OR%20site%3Amohurd.gov.cn%20OR%20site%3Adnr.sc.gov.cn)%20when%3A3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "category": "urban-planning",
+        "profile": "urban-planning",
+        "enabled": true
+      },
+      {
+        "name": "Urban planning practice and GIS",
+        "url": "https://news.google.com/rss/search?q=(urban%20planning%20OR%20urban%20design%20OR%20GIS%20OR%20land-use%20planning%20OR%20city%20renewal)%20(site%3Aesri.com%20OR%20site%3Aplanning.org%20OR%20site%3Aunhabitat.org%20OR%20site%3Aarchdaily.com)%20when%3A3d&hl=en-US&gl=US&ceid=US:en",
+        "category": "urban-planning",
+        "profile": "urban-planning",
+        "enabled": true
+      }
+    ],
+    "hackernews": {
+      "enabled": false
+    },
+    "twitter": {
+      "enabled": false
+    },
+    "reddit": {
+      "enabled": false
+    },
+    "telegram": {
+      "enabled": false
+    },
+    "openbb": {
+      "enabled": false
+    },
+    "gdelt": {
+      "enabled": false
+    },
+    "google_news": {
+      "enabled": false
+    }
+  },
+  "collection": {
+    "time_window_hours": 24
+  },
+  "digest": {
+    "max_items": 10,
+    "profile_order": [
+      "finance-news",
+      "urban-planning"
+    ],
+    "category_groups": {
+      "gold": {
+        "limit": 3,
+        "categories": [
+          "gold"
+        ]
+      },
+      "usd": {
+        "limit": 3,
+        "categories": [
+          "usd"
+        ]
+      },
+      "planning": {
+        "limit": 4,
+        "categories": [
+          "urban-planning"
+        ]
+      }
+    },
+    "default_group_limit": 0
+  },
+  "email": {
+    "enabled": false
+  },
+  "webhook": {
+    "enabled": false
+  },
+  "wechat": {
+    "enabled": false
+  }
+}
