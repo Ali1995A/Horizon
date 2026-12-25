@@ -22,6 +22,10 @@
       "urban-planning": {
         "threshold": 6,
         "topic_dedup": true
+      },
+      "tech-news": {
+        "threshold": 7,
+        "topic_dedup": true
       }
     }
   },
@@ -54,6 +58,13 @@
         "category": "urban-planning",
         "profile": "urban-planning",
         "enabled": true
+      },
+      {
+        "name": "AI model and developer tooling",
+        "url": "https://news.google.com/rss/search?q=(AI%20model%20OR%20Codex%20OR%20Claude%20OR%20Gemini%20OR%20AI%20agent%20OR%20AI%20GIS)%20(site%3Aopenai.com%20OR%20site%3Aanthropic.com%20OR%20site%3Ablog.google%20OR%20site%3Agithub.com%20OR%20site%3Ahuggingface.co%20OR%20site%3Aesri.com)%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
+        "category": "ai",
+        "profile": "tech-news",
+        "enabled": true
       }
     ],
     "hackernews": {
@@ -82,10 +93,11 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 10,
+    "max_items": 14,
     "profile_order": [
       "finance-news",
-      "urban-planning"
+      "urban-planning",
+      "tech-news"
     ],
     "category_groups": {
       "gold": {
@@ -105,9 +117,15 @@
         "categories": [
           "urban-planning"
         ]
+      },
+      "ai": {
+        "limit": 4,
+        "categories": [
+          "ai"
+        ]
       }
     },
-    "default_group_limit": 0
+    "default_group_limit": 1
   },
   "email": {
     "enabled": false
